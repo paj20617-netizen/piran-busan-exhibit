@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>피란수도 부산 — 기억의 지도</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #22201d;
+    --paper: #faf7f2;
+    --accent: #a3341f;
+    --muted: #7a7168;
+    --line: #e3ddd2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans KR", sans-serif;
+    font-weight: 300;
+  }
+  h1, h2, .serif { font-family: "Noto Serif KR", serif; }
+
+  /* nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    background: rgba(250, 247, 242, 0.9);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .brand { font-family: "Noto Serif KR", serif; font-weight: 700; font-size: 17px; letter-spacing: 0.02em; }
+  nav .links a {
+    color: var(--ink);
+    text-decoration: none;
+    margin-left: 26px;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  nav .links a:hover { border-color: var(--accent); }
+
+  /* hero */
+  header.hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(163,52,31,0.06), transparent 55%),
+      radial-gradient(circle at 75% 80%, rgba(163,52,31,0.05), transparent 50%);
+  }
+  header.hero .eyebrow {
+    letter-spacing: 0.35em;
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  header.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    font-weight: 700;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  header.hero .subtitle {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: var(--muted);
+    font-weight: 400;
+    margin-bottom: 36px;
+  }
+  header.hero .intro {
+    max-width: 640px;
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: #4a453f;
+    font-weight: 300;
+  }
+  header.hero .scroll-cue {
+    margin-top: 48px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(6px); opacity: 1; }
+  }
+
+  /* sections */
+  section.panel {
+    padding: 90px 6vw 60px;
+    border-top: 1px solid var(--line);
+  }
+  section.panel .panel-head {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-align: center;
+  }
+  section.panel .index {
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  section.panel h2 {
+    font-size: clamp(26px, 4vw, 34px);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+  section.panel p.desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .frame-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 12px 34px rgba(34, 32, 29, 0.08);
+    background: #fff;
+  }
+  .frame-wrap iframe {
+    display: block;
+    width: 100%;
+    height: 640px;
+    border: 0;
+  }
+
+  footer {
+    padding: 40px 24px 60px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">피란수도 부산</div>
+  <div class="links">
+    <a href="#map">지도</a>
+    <a href="#timeline">연표</a>
+    <a href="#network">관계망</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">1950 — 1953</div>
+  <h1>피란수도 부산</h1>
+  <div class="subtitle">기억의 지도 · 사건의 흐름 · 사람과 장소의 관계</div>
+  <p class="intro">
+    한국전쟁 시기, 부산은 대한민국의 임시수도이자 수많은 피란민이 삶을 이어간 도시였습니다.
+    이 전시는 그 시절의 장소와 사건, 그리고 그 안에서 얽혀 있던 사람들의 관계를
+    지도·연표·관계망 세 가지 시각으로 다시 짚어봅니다. 아래로 스크롤하며 살펴보세요.
+  </p>
+  <div class="scroll-cue">SCROLL ↓</div>
+</header>
+
+<section class="panel" id="map">
+  <div class="panel-head">
+    <div class="index">01 · MAP</div>
+    <h2>피란의 장소들</h2>
+    <p class="desc">국제시장, 40계단, 감천문화마을 등 피란수도 부산의 주요 장소를 지도 위에 표시했습니다. 마커를 클릭하면 설명이 나타납니다.</p>
+  </div>
+  <div class="frame-wrap">
+    <iframe src="map.html" loading="lazy" title="피란수도 부산 지도"></iframe>
+  </div>
+</section>
+
+<section class="panel" id="timeline">
+  <div class="panel-head">
+    <div class="index">02 · TIMELINE</div>
+    <h2>1950~1953, 사건의 흐름</h2>
+    <p class="desc">정부의 임시수도 이전부터 정전협정까지, 주요 사건을 가로로 훑어볼 수 있는 연표입니다. 항목을 클릭하면 자세한 설명이 표시됩니다.</p>
+  </div>
+  <div class="frame-wrap">
+    <iframe src="timeline.html" loading="lazy" title="피란수도 부산 연표"></iframe>
+  </div>
+</section>
+
+<section class="panel" id="network">
+  <div class="panel-head">
+    <div class="index">03 · NETWORK</div>
+    <h2>사람과 장소, 사건의 관계망</h2>
+    <p class="desc">인물·장소·사건·단체가 어떻게 서로 연결되어 있었는지 관계망으로 표현했습니다. 노드 크기는 연결 수, 색은 유형을 나타냅니다.</p>
+  </div>
+  <div class="frame-wrap">
+    <iframe src="network.html" loading="lazy" title="피란수도 부산 관계망"></iframe>
+  </div>
+</section>
+
+<footer>
+  데이터: 피란수도 부산 실습데이터 (places.csv · events.csv · nodes.csv · edges.csv)
+</footer>
+
+</body>
+</html>

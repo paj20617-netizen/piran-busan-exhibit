@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>피란수도 부산 연표</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/vis-timeline@7.7.3/styles/vis-timeline-graph2d.min.css" />
+<style>
+  html, body { height: 100%; margin: 0; font-family: "Malgun Gothic", sans-serif; }
+  #timeline { height: 55vh; border-bottom: 1px solid #ccc; }
+  #detail {
+    padding: 16px 20px;
+    box-sizing: border-box;
+  }
+  #detail h2 { margin: 0 0 4px; font-size: 18px; }
+  #detail .meta { color: #666; font-size: 13px; margin-bottom: 10px; }
+  #detail .desc { font-size: 15px; line-height: 1.5; }
+  #detail .placeholder { color: #999; }
+  #error-box {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    background: #fff3cd; border: 1px solid #ffcc00; padding: 10px 16px;
+    border-radius: 6px; z-index: 1000; font-size: 13px; display: none;
+  }
+  .vis-item { border-color: #4363d8; background-color: #dfe6fd; }
+  .vis-item.vis-selected { border-color: #e6194b; background-color: #fbd7de; }
+</style>
+</head>
+<body>
+<div id="error-box"></div>
+<div id="timeline"></div>
+<div id="detail"><p class="placeholder">항목을 클릭하면 상세 설명이 여기에 표시됩니다.</p></div>
+
+<script src="https://unpkg.com/vis-timeline@7.7.3/standalone/umd/vis-timeline-graph2d.min.js"></script>
+<script src="https://unpkg.com/papaparse@5.4.1/papaparse.min.js"></script>
+<script>
+  function showError(msg) {
+    const box = document.getElementById('error-box');
+    box.textContent = msg;
+    box.style.display = 'block';
+  }
+
+  function showDetail(ev) {
+    document.getElementById('detail').innerHTML = `
+      <h2>${ev.title}</h2>
+      <div class="meta">${ev.date}${ev.place ? ' · ' + ev.place : ''}</div>
+      <div class="desc">${ev.desc}</div>
+    `;
+  }
+
+  Papa.parse('events.csv', {
+    download: true,
+    header: true,
+    skipEmptyLines: true,
+    complete: function (results) {
+      const rows = results.data;
+      if (!rows.length) {
+        showError('events.csv에 데이터가 없습니다.');
+        return;
+      }
+
+      const eventsById = {};
+      const items = rows.map(row => {
+        eventsById[row.id] = row;
+        return {
+          id: row.id,
+          content: row.title,
+          start: row.date,
+          title: row.date
+        };
+      });
+
+      const container = document.getElementById('timeline');
+      const dataset = new vis.DataSet(items);
+
+      const options = {
+        start: '1950-01-01',
+        end: '1953-12-31',
+        min: '1949-09-01',
+        max: '1954-03-01',
+        zoomable: true,
+        horizontalScroll: true,
+        moveable: true,
+        selectable: true,
+        stack: true,
+        margin: { item: 12 }
+      };
+
+      const timeline = new vis.Timeline(container, dataset, options);
+
+      timeline.on('select', function (props) {
+        if (props.items.length > 0) {
+          showDetail(eventsById[props.items[0]]);
+        }
+      });
+    },
+    error: function () {
+      showError('events.csv를 불러오지 못했습니다. 로컬 서버(예: python -m http.server)로 열어주세요.');
+    }
+  });
+</script>
+</body>
+</html>
